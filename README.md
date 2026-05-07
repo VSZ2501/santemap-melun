@@ -48,6 +48,9 @@ cd santemap-melun
 # Installer les dépendances
 pip install streamlit pandas folium streamlit-folium requests
 
+# Ou bien
+pip install -r requirements.txt
+
 # Lancer l'application
 streamlit run app.py
 ```

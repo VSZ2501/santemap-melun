@@ -111,7 +111,6 @@ def get_pros(df):
 pros = get_pros(df)
 
 # ── Navigation ──────────────────────────────────────────────────────
-st.sidebar.image("https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Emblem-medicine.svg/200px-Emblem-medicine.svg.png", width=60)
 st.sidebar.markdown("## 🏥 SantéMap\n*Melun Val de Seine*")
 st.sidebar.divider()
 page = st.sidebar.radio("Nav",

@@ -119,7 +119,7 @@ page = st.sidebar.radio("Nav",
 
 # ════════════════════════════ PAGE 1 ════════════════════════════════
 if page == "🗺️ Carte & Recherche":
-    st.markdown('<p class="main-title">🏥 SantéMap – Melun Val de Seine</p>', unsafe_allow_html=True)
+    st.markdown('<p class="main-title"> SantéMap – Melun Val de Seine</p>', unsafe_allow_html=True)
     st.markdown('<p class="subtitle">Trouvez un professionnel de santé près de chez vous au meilleur prix</p>', unsafe_allow_html=True)
     st.divider()
 
@@ -252,7 +252,7 @@ if page == "🗺️ Carte & Recherche":
 
 # ════════════════════════════ PAGE 2 ════════════════════════════════
 elif page == "📊 Statistiques territoriales":
-    st.markdown('<p class="main-title">📊 Analyse territoriale</p>', unsafe_allow_html=True)
+    st.markdown('<p class="main-title"> Analyse territoriale</p>', unsafe_allow_html=True)
     st.markdown('<p class="subtitle">Répartition des soins sur le territoire Melun Val de Seine</p>', unsafe_allow_html=True)
     st.divider()
 
@@ -265,15 +265,16 @@ elif page == "📊 Statistiques territoriales":
             tarif_moy    =("tarif_moyen_s1",       "mean")  if "tarif_moyen_s1" in pros.columns else ("secteur1","count"),
         )
         .reset_index()
-        .sort_values("nb_pros", ascending=False)
+        .rename(columns={"nb_pros": "Nombre professionnels", "pct_s1": "% professionnels"})
+        .sort_values("Nombre professionnels", ascending=False)
     )
     ca, cb = st.columns(2)
     with ca:
         st.markdown("**Nombre de professionnels**")
-        st.bar_chart(par_commune.set_index("Commune")["nb_pros"])
+        st.bar_chart(par_commune.set_index("Commune")["Nombre professionnels"])
     with cb:
         st.markdown("**% en Secteur 1**")
-        st.bar_chart(par_commune.set_index("Commune")["pct_s1"])
+        st.bar_chart(par_commune.set_index("Commune")["% professionnels"])
     st.divider()
 
     st.subheader("👨‍⚕️ Répartition par spécialité")
@@ -346,7 +347,7 @@ elif page == "📊 Statistiques territoriales":
 
 # ════════════════════════════ PAGE 3 ════════════════════════════════
 else:
-    st.markdown('<p class="main-title">ℹ️ À propos du projet</p>', unsafe_allow_html=True)
+    st.markdown('<p class="main-title"> À propos du projet</p>', unsafe_allow_html=True)
     st.divider()
     st.markdown("""
 ## SantéMap – Melun Val de Seine
@@ -354,20 +355,20 @@ else:
 **SantéMap** est un outil d'aide à l'orientation des patients sur le territoire de la
 **Communauté d'Agglomération Melun Val de Seine**.
 
-### 🎯 Objectif
+### Objectif
 - Trouver rapidement un professionnel de santé près de chez soi
 - Identifier les praticiens en Secteur 1 (sans dépassement d'honoraires)
 - Estimer le coût réel d'une consultation
 - Visualiser les zones sous-dotées en médecins généralistes
 
-### 📡 Source des données
+### Source des données
 Données récupérées **en temps réel** via l'**API OpenDataSoft v2.1** :
 **[data.melunvaldeseine.fr](https://data.melunvaldeseine.fr)**
 
 > Mises à jour le 1er de chaque mois par l'Assurance Maladie.
 > Cache local rafraîchi toutes les **heures**.
 
-### 🛠️ Technologies
+### Technologies
 | Outil | Rôle |
 |---|---|
 | **Python** | Langage principal |
@@ -376,7 +377,7 @@ Données récupérées **en temps réel** via l'**API OpenDataSoft v2.1** :
 | **Streamlit** | Interface web |
 | **Folium** | Carte interactive |
 
-### 👥 Équipe
+### Équipe
 *Challenge Open Data Étudiant – Agglomération Melun Val de Seine*
 Licence Informatique
 

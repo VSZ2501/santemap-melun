@@ -42,7 +42,7 @@ Les données sont mises à jour automatiquement le 1er de chaque mois par l'Assu
 
 ```bash
 # Cloner le dépôt
-git clone https://github.com/TONPSEUDO/santemap-melun.git
+git clone https://github.com/VSZ2501/santemap-melun.git
 cd santemap-melun
 
 # Installer les dépendances
